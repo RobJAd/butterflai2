@@ -28,3 +28,42 @@ expected sign: either positive or negative beta is plausible; no directional pre
 expected effect: most directly changes emergence latitudes, with possible indirect effect on event counts
 implementation status: proposed, not implemented or scored
 next check: verify identifiability and compatibility with independent per-hemicycle fitting
+
+
+
+
+
+HANDOFF
+turns: 32 (visible continuation; earlier Week 04 turns not counted)
+learns by: combination of definitions, intuition, mathematical derivations, and practical Python examples; prefers short sessions, step-by-step code, and immediate debugging
+
+domain: point processes | level: 2 | milestone: 2 reached | anchor: marginal intensity
+marginal intensity | claim: no | prior: none | end: introduced | "no quote"
+other deployed: acceptance probability, event count, latitude spread
+other open: Poisson thinning, two-dimensional point-process likelihood, intensity normalization, intensity upper bound versus acceptance probability
+
+domain: statistical inference | level: 3 | milestone: 2 reached | anchor: generalization
+ablation | claim: no | prior: none | end: introduced | "no quote"
+leaderboard | claim: no | prior: none | end: introduced | "no quote"
+generalization | claim: no | prior: none | end: introduced | "no quote"
+overfitting | claim: no | prior: none | end: introduced | "no quote"
+metric gaming | claim: no | prior: none | end: introduced | "no quote"
+model selection | claim: no | prior: none | end: introduced | "no quote"
+other deployed: amplitude fitting, checking array shapes, comparing predictions with observed event counts and latitude statistics
+other open: identifiability, gauge freedom, partial pooling, interpreting paired standard errors, selection bias from choosing models on development folds, distinguishing predictive validation from conditional fitting, protocol fingerprint
+
+domain: solar cycle physics | level: 2 | milestone: 2 reached | anchor: hemispheric asymmetry
+hemispheric asymmetry | claim: no | prior: none | end: introduced | "no quote"
+other deployed: magnetic-field amplitude, event intensity, emergence latitude, latitude spread
+other open: drift track, belt width versus field strength, buoyancy threshold, differences between northern and southern hemispheric cycles
+
+Week 04 project state:
+- Notebook: 04_scoreboard1.ipynb; completed Tasks 32–43 and Figures 8–11.
+- Selected predictive model: width-amplitude (ablation); question: Does field amplitude explain belt width?
+- Held-out NLL: -26.1433 nats per hemicycle-year; paired improvement over baseline: +0.7018 +/- 0.3064; better in 15/18 hemicycles.
+- Median KS: 0.0449; 8/18 held-out tests not rejected at 5%.
+- Cycle 19 plausibility: predicted latitude spreads (19N 7.73 deg, 19S 7.50 deg) closer to observed (8.50 deg, 7.60 deg) than baseline (6.99 deg for each).
+- Metric gaming tests: held-out own-event amplitude gain +0.2758; all-data clock gain +0.0403; wing-rise conditional fit gain -4.7898 (all in nats per hemicycle-year). A protocol violation remains invalid even when it worsens a score.
+- Final report: submissions/weeks/week_04/scoreboard1_report_robert-adams.json; protocol digest 5e55384fbc54.
+- Figure 11: Robert Adams width-amplitude accepted; Alice baseline accepted; Bob widened-window report rejected for fingerprint mismatch. Duplicate unset and Your Name reports were removed.
+- Next learning priority: distinguish point-process intensity from its marginal, and articulate why leaderboard performance is provisional until evaluated on new cycles.

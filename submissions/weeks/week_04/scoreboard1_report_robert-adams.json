@@ -1,0 +1,117 @@
+{
+  "student": "Robert Adams",
+  "variant": "width-amplitude",
+  "kind": "ablation",
+  "question": "Does field amplitude explain belt width?",
+  "spec": {
+    "shape": "gamma",
+    "pooling": "shared",
+    "drift": "exponential",
+    "profile": "gaussian",
+    "width": "amplitude",
+    "gate": "none",
+    "emission": "threshold"
+  },
+  "fitted_parameters": 25,
+  "held_out_nll_per_hemicycle_year": -26.14333546885187,
+  "between_hemicycle_spread": 18.20219185387166,
+  "held_out_by_hemicycle": {
+    "12N": -3.490551731704767,
+    "12S": -4.610570736407554,
+    "13N": -10.723520389302408,
+    "13S": -19.162649474864793,
+    "14N": -2.368614120316432,
+    "14S": -1.2214791347748013,
+    "15N": -14.85707274999906,
+    "15S": -16.712521222474432,
+    "17N": -34.07870515486311,
+    "17S": -36.52232609398649,
+    "18N": -52.828324481382275,
+    "18S": -45.91518806343464,
+    "19N": -61.314753990533156,
+    "19S": -44.28224604694314,
+    "21N": -34.208614328852555,
+    "21S": -33.62324185439904,
+    "23N": -26.125560241933766,
+    "23S": -28.534098623161206
+  },
+  "paired_vs_baseline": {
+    "mean": -0.7018278057675776,
+    "se": 0.3063790891074088,
+    "median": -0.29466572298521854,
+    "better": 15,
+    "of": 18
+  },
+  "ks_median": 0.044940932835370526,
+  "ks_not_rejected": 8,
+  "count_error_percent": 10.554180858252714,
+  "plausibility": {
+    "19N": {
+      "observed": 1590,
+      "predicted": 1447.6601010497336,
+      "centroid_obs": 17.16069182389937,
+      "centroid_model": 15.205277894272843,
+      "spread_obs": 8.50474278481396,
+      "spread_model": 7.7345636886282145
+    },
+    "19S": {
+      "observed": 1121,
+      "predicted": 1257.2706299846368,
+      "centroid_obs": 16.36842105263158,
+      "centroid_model": 15.067886336567671,
+      "spread_obs": 7.601178491265532,
+      "spread_model": 7.497514835864246
+    }
+  },
+  "protocol": {
+    "held_out_unit_contributed": [
+      "clock shift from its own emergence events",
+      "amplitude predicted from its area record",
+      "no shared shape parameters"
+    ]
+  },
+  "fingerprint": {
+    "recipe": {
+      "mesh": [
+        201,
+        241
+      ],
+      "domain": [
+        0.0,
+        60.0
+      ],
+      "window": [
+        -6.0,
+        11.0
+      ],
+      "folds": [
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        23
+      ],
+      "withheld": [
+        16,
+        20,
+        22
+      ],
+      "analysis_set": [
+        12,
+        23,
+        30.0
+      ],
+      "gauge": [
+        1.0,
+        1.0,
+        15.0
+      ],
+      "headline_amplitude": "area record"
+    },
+    "digest": "5e55384fbc54"
+  }
+}
