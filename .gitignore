@@ -36,3 +36,11 @@ data/derived/
 # NOTE: unlike ButterflAI 1.0, this file does NOT blanket-ignore *.csv,
 # *.npz, *.json, *.txt or *.png. Blanket rules silently hid requirements.txt
 # and the data files in 1.0. Ignore specific folders instead.
+
+### My own added gitignore ###
+# Local Miniforge Installer
+Miniforge3-Linux-x86_64.sh
+
+# Local Conda environments
+.conda/
+miniforge3/
