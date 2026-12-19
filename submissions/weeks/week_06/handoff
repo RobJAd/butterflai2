@@ -1,0 +1,24 @@
+## WEEK 06 — POST-IMPLEMENTATION RESULTS
+
+**Prediction 1:** Correct. Forward and backward pair counts were identical across all 60 separations.
+
+**Prediction 2:** Incorrect. The champion benefited significantly from the addition of history, whereas the neural field's improvement fell below the resolution floor. This supports outcome A rather than outcome B.
+
+**Prediction 3:** Underestimated. The predicted improvement was +0.5 nats per hemicycle-year, while the measured improvement was +2.5669 ± 0.4235, exceeding the resolution floor of 1.0019.
+
+**Prediction 4:** Underestimated. The predicted leakage was +6.0 nats per hemicycle-year, while the measured leakage was +82.8920. The fitted branching ratio was 0.9121, well below the deliberately imposed leakage cap of 50.
+
+### Additional findings
+
+- The observed mean time asymmetry was −0.5444, compared with a memoryless null mean of −1.1015 and a standard deviation of 1.7598. None of the six observed hemispheric wings fell beyond two null standard deviations.
+- The neural field's history improvement was +0.2240 ± 0.0814, below the resolution floor.
+- The difference between the two history gains was +2.3430 ± 0.3555 nats per hemicycle-year.
+- The champion's full history bank concentrated its fitted weight predominantly on the 60-day, 3-degree channel rather than the shortest timescales.
+- Approximately 0.09% of the champion's history mass and 0.89% of the neural field's history mass occurred in subcritical regions.
+- These results were obtained over three held-out cycles comprising six hemispheric wings, using the fixed observation window from s = −6 to +11 years.
+
+### Scientific conclusion
+
+Although the addition of history significantly improved the champion model's predictive accuracy, the same improvement was not detected in the more flexible neural field. Combined with the absence of detectable time asymmetry and the concentration of history coefficients on longer timescales, this suggests that the history contribution primarily compensates for base-model misspecification rather than demonstrating physical triggering.
+
+The available analysis cannot conclusively distinguish between triggering and shared-cause clustering, particularly because longitude has been deferred. This represents a meaningful limitation of the analysis rather than a failure of the model.

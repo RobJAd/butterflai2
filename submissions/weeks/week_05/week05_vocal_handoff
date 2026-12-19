@@ -1,0 +1,56 @@
+HANDOFF
+turns: 67
+learns by: short, sequential explanations; definitions and contrasts with familiar ideas; runnable Jupyter/Python code; inspecting figures and debugging actual outputs
+
+domain: point processes | level: 2 | milestone: 3 not yet | anchor: marginal intensity
+other deployed: event count versus event location, acceptance rules for simulated events, emergence timing and latitude, interpreting synthetic butterfly diagrams
+other open: marginal intensity; intensity versus probability density; two-dimensional point-process likelihood and its integral over the fixed window; numerical upper bounds for Poisson thinning; separating physical emergence from first observation
+
+domain: statistical inference | level: 3 | milestone: 3 reached | anchor: identifiability
+other deployed: overfitting, generalization, training versus held-out evaluation, controlled comparisons, data leakage from stopping-epoch selection, validation-selected epoch budget, paired score comparison, seed variability, tie interpretation, standardization based on training data
+other open: identifiability; interpreting variation across only three development folds; selection bias from tuning on development folds; rigorous distinction between validation and held-out data; separating latent-field differences from identifiable emergence-intensity differences; marginal intensity, paired standard errors, protocol fingerprint, gauge freedom
+
+domain: solar cycle physics | level: 2 | milestone: 2 reached | anchor: Waldmeier effect
+Waldmeier effect | claim: no | prior: none | end: introduced | "no quote"
+other deployed: butterfly-diagram morphology; emergence latitude and timing; magnetic-belt width and ridge; amplitude-dependent belt behavior; recognizing poorly constrained high-latitude fields
+other open: physical interpretation of a latent field under fixed emission; hemispheric asymmetry; quantitative interpretation of the negative activity-peak-time versus log-amplitude slope
+
+domain: machine learning | level: 3 | milestone: 2 reached | anchor: initialization
+neural field | claim: no | prior: correct | end: deployed | "the neural field can tailor and accentuate the results"
+multilayer perceptron | claim: no | prior: none | end: introduced | "no quote"
+activation function | claim: no | prior: none | end: introduced | "no quote"
+tensor | claim: no | prior: none | end: unused | "no quote"
+automatic differentiation | claim: no | prior: none | end: introduced | "no quote"
+gradient descent | claim: no | prior: none | end: introduced | "no quote"
+Adam optimizer | claim: no | prior: none | end: introduced | "no quote"
+learning rate | claim: no | prior: none | end: introduced | "no quote"
+epoch | claim: no | prior: none | end: deployed | "validation determines the epoch budgets right?"
+initialization | claim: no | prior: none | end: introduced | "no quote"
+conditioning | claim: no | prior: none | end: deployed | "does that mean conditioning is working too well?"
+FiLM | claim: no | prior: none | end: deployed | "FiLM needing only 45 epochs"
+validation set | claim: no | prior: none | end: introduced | "no quote"
+other deployed: warm-starting from a working baseline; interpreting falling MSE and NLL; instability from oversized optimizer steps; held-out evaluation and seed-dependent training variability
+other open: articulating exactly what Adam/backpropagation do; distinguishing training NLL improvements from generalization; deciding when a latent-field feature is unconstrained; explaining initialization effects on optimization
+
+Four written predictions made before the Week 05 experiments:
+1. In-sample likelihood: neural field improves over parametric baseline owing to flexibility.
+2. Held-out likelihood: neural field worsens because of possible overfitting.
+3. Conditioning: concatenation will perform best because inputs are presented directly; later recognized FiLM receives the same information differently.
+4. Improper stopping: choosing the best checkpoint from a scored wing will buy about +0.5 nats per hemicycle-year.
+Additional prediction: seed-to-seed variation should be relatively small; tested variation was substantial.
+
+Week 05 project state (05_neural_fields.ipynb):
+- Tasks 44-55 and Figures 2-10 completed during the conversation; the course notebook should be saved and checked before committing.
+- PyTorch versus NumPy likelihood disagreements over 18 wings: float64 2.153e-12; float32 1.380e-05 nats per hemicycle-year. TORCH_DTYPE = torch.float32 was added after a missing-name error.
+- Warm-start replicated the earlier belt in log-field space; MSE improvement means closer approximation, not automatically better held-out prediction.
+- Task 47 three-step training at lr=0.003 was unstable (NLL -24.2559 to +38.9560). Diagnostic lr=0.0003 gave -24.2559, -24.2886, -24.0372 across three steps; this diagnostic was not a validated replacement for the later learning-rate selection.
+- Validation cycle 13 selected honest unconditional budget 645 epochs. Picking the checkpoint using the scored wing instead bought +1.3746 nats/hemicycle-year (data leakage), substantially more than the predicted +0.5.
+- Conditioning uses each wing's own standardized log area-record amplitude and hemisphere, with scaler fitted only on training wings. Task 51 selected learning rate 0.003; budgets: concat 225, plain 645, FiLM 45 epochs.
+- Task 52 reduced held-out evaluation on cycles 14, 19, 21 (six hemispheres), seed 42: plain NLL -26.2651; concatenation -32.8306; FiLM -34.5370. Concatenation seed variability measured on cycle 14 with seeds 42,43,44: score differences -4.8088, -4.1407, -0.5217; spread 2.3066 nats per hemicycle-year.
+- Task 53 paired against Week 04 champion on the same six hemispheres: champion -36.0140; FiLM -34.5370 (paired difference +1.4770 +/- 0.6178); concat -32.8306 (+3.1833 +/- 2.1084); baseline -28.0906; plain -26.2651. Lower NLL is better, so champion led numerically, but FiLM's gap was below the 2.3066 seed-spread tie threshold. This reduced-fold development result is provisional, not a verdict.
+- Task 54 simulation for cycle 14: observed counts 14N 613, 14S 640; neural predicted 784.807 and 579.522; champion predicted 725.393 and 595.917. The champion's counts were closer in both wings. Correct count alone does not suffice if timing or latitude distributions are wrong.
+- Task 55 showed large neural-versus-parametric latent-field differences especially in weakly constrained latitude/time regions, not evidence of new solar physics. At s=0, ridge latitudes: Week 3 14.5 deg, champion 13.0 deg, neural concat 11.8 deg. Envelope peak-time slopes in years per unit log A: Week 3 approximately 0; champion -1.311; neural concat -1.415, consistent with earlier peaks at greater amplitude.
+- Physical/emission constraints: network outputs latent B, not emergence intensity directly. Emission fixed at Lambda = c*softplus(B-1); same s window [-6,+11] years, absolute latitude [0,60] deg, frozen 201-by-241 mesh, and consistent folds/ruler. Neural field parameters themselves are not physically interpretable; inspect ridge, width, envelope, and amplitude response instead.
+- Next learning priority: identifiability and why weakly observed regions can admit very different latent B despite similar emergence predictions. Continue distinguishing validation choices from independent held-out evaluation; evaluate on more folds/seeds before making strong ranking claims.
+
+Carry-forward from Week 04: champion was width-amplitude, Week 04 18-wing held-out NLL -26.1433 and paired gain +0.7018 +/- 0.3064 against baseline (different fold scope from Week 05 reduced comparisons); avoid directly comparing bare NLL means across different fold selections.
